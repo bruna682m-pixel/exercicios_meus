@@ -1,6 +1,6 @@
 # %%
 
-colours = ("red", "green", "blue"), 
+colours = ("red", "green", "blue")
 print("Original: ",colours)
 
 lista = list(colours)
