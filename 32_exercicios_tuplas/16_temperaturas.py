@@ -5,6 +5,7 @@ fahrenheit = []
 
 for temp in temperaturas:
     if temp > 25:
+        
         acima_25.append(temp)
 
     f = temp * 1.8 + 32
