@@ -200,3 +200,72 @@ for elemento in dados:
 
     elif isinstance(elemento, list):
         print("é lista:", elemento)
+
+# modificar elemento interno
+
+dados = ("Ana", [10, 20, 30])
+
+id_antes = id(dados)
+
+dados[1].append(40)
+
+id_depois = id (dados)
+
+print(dados)
+print(id_antes == id_depois)
+
+# verificar hash
+
+a = (1, 2, 3)
+b = ("ana", 30)
+
+print(hash(a))
+print(hash(b))
+
+#tupla não hashable gera erro 
+# dados = (1, [2, 3])
+
+# print(hash(dados))
+
+# %%
+# medir tamanho
+import sys
+
+dados = (10, 20, 30, 40, 50)
+
+tamanho = sys.getsizeof(dados)
+
+print("Tamanho em bytes:", tamanho)
+
+# maior
+alunos = (
+    ("Ana", (8, 9, 10)),
+    ("Carlos", (6, 7, 5)),
+    ("Pedro", (9, 10, 8)),
+    ("Mariana", (7, 8, 9))
+)
+
+resultados = []
+
+for nome, notas in alunos:
+    media = sum(notas) / len(notas)
+
+    if media >= 7:
+        situacao = "Aprovado"
+    else:
+        situacao = "Reprovado"
+
+    resultados.append((nome, media, situacao))
+
+ordenados = sorted(
+    resultados,
+    key=lambda aluno: aluno[1],
+    reverse=True
+)
+
+for nome, media, situacao in ordenados:
+    print("Aluno:", nome)
+    print("Média:", round(media, 2))
+    print("Situação:", situacao)
+    print()
+
